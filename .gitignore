@@ -1,0 +1,5 @@
+# Секреты и локальные файлы
+.env
+yacht_bot.db
+__pycache__/
+*.pyc
