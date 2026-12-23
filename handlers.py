@@ -130,14 +130,40 @@ async def show_yacht_card(callback: CallbackQuery):
     if not yacht:
         await callback.answer()
         return
+
     type_key = "type_motor" if yacht["type"] == "motor" else "type_sail"
+    # Можно добавить свои типы в locales.py, если нужно
+    if yacht["type"] not in ("motor", "sail"):
+        type_text = yacht["type"]
+    else:
+        type_text = t(lang, type_key)
+
     card = t(lang, "yacht_card").format(
         name=yacht["name"],
-        type=t(lang, type_key),
+        type=type_text,
         capacity=yacht["capacity"],
         price=yacht["price_per_day"],
     )
-    await callback.message.edit_text(card, reply_markup=yacht_card_kb(yacht["id"], lang))
+
+    photo = yacht["photo_url"] if "photo_url" in yacht.keys() else None
+
+    # Удаляем старое сообщение и отправляем новое с фото
+    try:
+        await callback.message.delete()
+    except Exception:
+        pass
+
+    if photo:
+        await callback.message.answer_photo(
+            photo=photo,
+            caption=card,
+            reply_markup=yacht_card_kb(yacht["id"], lang),
+        )
+    else:
+        await callback.message.answer(
+            card,
+            reply_markup=yacht_card_kb(yacht["id"], lang),
+        )
     await callback.answer()
 
 
