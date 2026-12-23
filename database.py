@@ -5,10 +5,8 @@ DB_PATH = "yacht_bot.db"
 
 # Яхты-заглушки для первого запуска (потом заменить реальными)
 SEED_YACHTS = [
-    (1, "Aurora", "motor", 8, 1500),
-    (2, "White Wind", "sail", 6, 900),
-    (3, "Poseidon", "motor", 12, 2800),
-    (4, "Sirena", "sail", 10, 1700),
+    (1, "MachinaSozlar", "one bedroom", 8, 1500),
+  
 ]
 
 
