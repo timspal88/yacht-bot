@@ -50,7 +50,16 @@ async def main():
     if not token:
         logging.error("BOT_TOKEN не задан! Проверьте переменные окружения.")
         return
+import os
 
+# Временный сброс базы, если задана переменная
+if os.getenv("RESET_DB") == "1":
+    import pathlib
+    db_file = pathlib.Path("yacht_bot.db")
+    if db_file.exists():
+        db_file.unlink()
+        print("База yacht_bot.db удалена")
+        
     await init_db()
     await load_ical_sources_from_env()
 
