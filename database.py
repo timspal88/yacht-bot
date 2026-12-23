@@ -27,6 +27,7 @@ async def init_db():
                 type TEXT,
                 capacity INTEGER,
                 price_per_day INTEGER
+                photo_url TEXT
             )
         """)
         await db.execute("""
@@ -66,7 +67,7 @@ async def init_db():
             count = (await cur.fetchone())[0]
         if count == 0:
             await db.executemany(
-                "INSERT INTO yachts (id, name, type, capacity, price_per_day) VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO yachts (id, name, type, capacity, price_per_day, photo_url) VALUES (?, ?, ?, ?, ?)",
                 SEED_YACHTS,
             )
         await db.commit()
